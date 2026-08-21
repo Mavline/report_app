@@ -1,5 +1,9 @@
 # Change Log (Memory Bank)
 
+## 2026-08-21 (published-app hygiene)
+- Added a native `#about` entry shell and static About view; the workbook app is mounted only for the tool view.
+- Renamed package metadata to `report_app`, updated the document title, and replaced README rhetoric with the implemented workflow and verified live URL.
+
 ## 2026-02-23 (local session)
 - Ran `git pull --ff-only` and synced local `main` from `df777e3` to `f75ae12`.
 - Pulled commits included:

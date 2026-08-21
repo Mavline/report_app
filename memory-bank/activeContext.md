@@ -49,3 +49,6 @@
 1. Verify in the UI that `Pro` now shows only 2026 date columns
 2. Commit and push the validated fix
 3. Redeploy the fresh production build to Replit/site
+
+## 2026-08-21 Published-App Hygiene
+- Added a hash-routed About view; it mounts instead of the workbook tool while active.

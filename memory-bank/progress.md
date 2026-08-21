@@ -1,6 +1,7 @@
 # Progress
 
 ## Completed
+- 2026-08-21: Added factual About navigation, current document metadata, and README hygiene without changing workbook logic.
 - 2026-03-12: Added a UI-only `Pro` header filter so only current-year date columns are shown to the operator
 - 2026-02-23: Local repo synced to latest remote (`f75ae12`) via fast-forward pull
 - 2026-02-23: Verified current code includes:
