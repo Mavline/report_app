@@ -1,6 +1,10 @@
 # Progress
 
 ## Completed
+- 2026-12-20: Synced local `main` fast-forward to `b768933`
+- 2026-12-20: Fixed the `Pro` field-list filter that hid next-year date columns (operator complaint about January 2027). The rule, set by the user, is now: current calendar month, the two months before it and all future dates. Verified on the real workbook `Weekly_supply-ALE.xlsx` (December 2026 shows `1 Oct 26` .. `11 Feb 27`, merge yields January 2027 rows)
+- 2026-12-20: `README.md` live URL changed to `novocurereport.vercel.app`; `AGENTS.md` records the decision to keep `memory-bank/` (no memgraph migration)
+- 2026-12-20: Checked the digit-only date ambiguity on the real workbook: not present (0/428 headers, 0 lookup mismatches)
 - 2026-08-21: Added factual About navigation, current document metadata, and README hygiene without changing workbook logic.
 - 2026-03-12: Added a UI-only `Pro` header filter so only current-year date columns are shown to the operator
 - 2026-02-23: Local repo synced to latest remote (`f75ae12`) via fast-forward pull
@@ -21,19 +25,24 @@
 - 2026-03-12: Confirmed that the production issue was real and the fix was validated against the correct workbook; only an intermediate side-effect check used an outdated test file
 
 ## In Progress
-- Prepare the validated fix for commit/push and deployment
+- ~~Prepare the validated fix for commit/push and deployment~~ (2026-12-20 correction: done on 2026-03-12, `e2753c6` and `e655fb0` are on `origin/main`)
+- 2026-12-20 `Pro` future-year fix: committed and pushed to `main` (the user: always push without asking); production redeploy check pending
 
 ## Pending
-- Confirm that the `Pro` field panel now hides pre-2026 date columns in the deployed UI
-- Confirm the deployed Replit/site is running the fresh build
-- Decide whether to add regression tests for date header matching variants
+- Confirm that the `Pro` field panel now hides pre-2026 date columns in the deployed UI (2026-12-20: the filter is active in production per the operator screenshot; superseded by the cutoff rule)
+- Confirm the deployed Replit/site is running the fresh build (2026-12-20: production is now `novocurereport.vercel.app`)
+- After deploy: confirm that `novocurereport.vercel.app` lists `1 Oct 26` .. `11 Feb 27` in the `Pro` panel (in December 2026)
+- Decide whether to add regression tests for date header matching variants and for the `Pro` filter around the year boundary
 - Potentially refactor `src/App.tsx` helper functions into testable utilities
 
 ## Risks
 - Recurring date regressions due to mixed formatting systems (Excel formatting vs JS formatting)
 - Single-file architecture (`src/App.tsx`) increases accidental coupling during fixes
 - Replit publish commits may obscure which code change actually fixed behavior
+- Date logic tied to the calendar year breaks at year boundaries (2026-12-20 incident)
+- Latent: digit-only date headers (for example `2/4/2026`) would make the `getValueByDateKey` fallback confuse D/M and M/D columns when a cell is empty. Not present in the current workbook
 
 ## Notes
 - Local `npm run build` was run successfully in this session
 - `node_modules` exists locally, so local build/run should be possible if needed
+- 2026-12-20: `npm run build` OK (24 pre-existing ESLint warnings); `CI=true npm test` 1/1 passed

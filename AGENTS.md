@@ -5,6 +5,7 @@ This project uses a local memory bank (Cline-style) to preserve context across s
 
 ## Memory Bank Location
 Use `memory-bank/` in the project root.
+Keep using it: do not migrate this project to memgraph / `.agent/` (user decision 2026-12-20: the project will be retired soon, so a migration is not worth it).
 
 ## Files (7 total)
 1. `memory-bank/projectbrief.md`
@@ -45,6 +46,7 @@ Use `memory-bank/` in the project root.
 - Before changing date logic, inspect prior date-related commits and summarize the reason previous fixes were partial.
 - Record `git pull` fast-forward updates in `memory-bank/change-log.md`.
 - Do not delete historical notes; append corrections with dates.
+- Commit and push changes straight to `origin/main` without asking (user decision 2026-12-20: "Пушить всегда").
 
 ## Entry Style
 - Keep notes concise and factual.

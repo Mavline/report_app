@@ -249,17 +249,13 @@ const getDateSortValue = (dateStr: string): number => {
   return Number.isNaN(fallback) ? Number.MAX_SAFE_INTEGER : fallback;
 };
 
-const getDateYear = (dateStr: string): number | null => {
-  const fingerprints = Array.from(buildDateFingerprints(dateStr));
-  const canonicalEntry = fingerprints.find(entry => entry.startsWith('canonical:'));
-  if (!canonicalEntry) {
-    return null;
-  }
+// The `Pro` field list hides old date columns (they stay in the parsed data).
+// Shown: the current calendar month, the two months before it and all future dates,
+// e.g. in December 2026 from 1 Oct 2026, in January 2027 from 1 Nov 2026.
+const PRO_HEADER_VISIBLE_PAST_MONTHS = 2;
 
-  const [yearStr] = canonicalEntry.slice('canonical:'.length).split('-');
-  const year = Number(yearStr);
-  return Number.isFinite(year) ? year : null;
-};
+const getProHeaderCutoff = (now: Date): number =>
+  Date.UTC(now.getFullYear(), now.getMonth() - PRO_HEADER_VISIBLE_PAST_MONTHS, 1);
 
 const shouldDisplayHeaderForSheet = (sheetName: string, detail: SheetFieldMeta): boolean => {
   if (sheetName !== 'Pro') {
@@ -270,8 +266,7 @@ const shouldDisplayHeaderForSheet = (sheetName: string, detail: SheetFieldMeta):
     return true;
   }
 
-  const currentYear = new Date().getFullYear();
-  return getDateYear(detail.normalizedDate) === currentYear;
+  return getDateSortValue(detail.normalizedDate) >= getProHeaderCutoff(new Date());
 };
 
 const excelSerialToDate = (serial: number): Date => {
