@@ -54,7 +54,7 @@
 - Added a hash-routed About view; it mounts instead of the workbook tool while active.
 
 ## 2026-12-20 Session: Pro next-year date columns hidden
-- Complaint (operator, production app at `novocurereport.vercel.app`): the `Pro` field list ends at `PL: 31 Dec 26`; the January-February 2027 columns cannot be dragged into "Qty by date".
+- Complaint (operator, production app at `novocureport.vercel.app`): the `Pro` field list ends at `PL: 31 Dec 26`; the January-February 2027 columns cannot be dragged into "Qty by date".
 - Root cause (verified on the real workbook `Weekly_supply-ALE.xlsx`): `shouldDisplayHeaderForSheet` keeps only `year === currentYear`. It was meant to hide previous years but also hides future years. It passed in March because the sheet had no next-year columns yet.
 - Rule set by the user: show the current calendar month, the two months before it and all future dates, and hide everything older (December: Oct, Nov, Dec + future; January: Nov, Dec, Jan + future). A first variant earlier the same day (`min(1 Jan, today - 90 days)`) was replaced before commit.
 - Correction to the 2026-03-12 "Next Recommended Actions": items 2-3 were done. Commits `e2753c6` and `e655fb0` are on `origin/main`, and the deployed app shows the year filter in effect.
@@ -66,11 +66,13 @@
   - merge with 3 Dec 26 .. 11 Feb 27 mapped: 49 rows, including `14 Jan 27` (4) and `28 Jan 27` (2). Before the fix the operator could map only up to 31 Dec 26: 43 rows.
   - simulated 2026-11-30: from `3 Sep 26`; 2026-12-01: from `1 Oct 26`; 2027-01-04: from `5 Nov 26` (October hidden).
 - `npm run build` succeeds (24 pre-existing ESLint warnings, none in the changed code). `CI=true npm test` passes.
-- `README.md`: live URL changed to `novocurereport.vercel.app`. `AGENTS.md`: keep `memory-bank/`, no memgraph migration (user decision: the project will be retired soon).
+- `README.md`: live URL changed to `novocureport.vercel.app`. `AGENTS.md`: keep `memory-bank/`, no memgraph migration (user decision: the project will be retired soon).
 
 ### Findings
 - The digit-only date ambiguity in the `getValueByDateKey` fallback (`2/4/2026` vs `4/2/2026` match each other because both D/M and M/D readings are fingerprinted) does not affect the current workbook: 0 of 428 `Pro` date headers are digit-only, and 156,648 row x date-column lookups equal the cell values. It is a latent risk only if header formatting changes to digits. Earlier session text calling this "observed in production" overstated the memory: the 2026-03-12 notes give it as a likely cause, not an observation.
 - `PR: 11 Feb 27` is hidden in Excel but will appear in the app list, because the app never reads Excel column visibility.
 
 ### Next Recommended Actions
-1. Confirm that `novocurereport.vercel.app` redeploys from the push and the `Pro` panel shows `1 Oct 26` .. `11 Feb 27` (in December 2026).
+1. ~~Confirm that `novocureport.vercel.app` redeploys from the push~~. Done 2026-12-20: `ace2491` is live (`main.9b3d50e4.js`, the same hash as the verified local build).
+2. Ask an operator to confirm that the `Pro` panel shows `1 Oct 26` .. `11 Feb 27` (in December 2026), including `PR: 11 Feb 27`, which is hidden in Excel.
+3. Use `novocureport.vercel.app` (no "re"); `novocurereport.vercel.app` is a 404.

@@ -28,8 +28,9 @@
 - 2026-12-20: synced fast-forward to `b768933`
 
 ## Deployment (observed 2026-12-20)
-- Current production: `https://novocurereport.vercel.app` (user, 2026-12-20; also seen in the complaint screenshot). `README.md` was updated to it on 2026-12-20; before that it listed `alereport.replit.app`.
-- The repo has no `vercel.json`, so how the Vercel site is built and deployed is not recorded here. The live site already shows the About page from `422b2a8`, which suggests it builds from GitHub `main`. Verify before assuming that a push deploys it.
+- Current production: `https://novocureport.vercel.app` (Vercel project `novocureport`; HTTP 200 checked on 2026-12-20). `README.md` was updated to it on 2026-12-20; before that it listed `alereport.replit.app`, which now returns 404.
+- Spelling trap: `novocurereport.vercel.app` (with "re") returns 404 `DEPLOYMENT_NOT_FOUND`. On 2026-12-20 it was first written into README and memory by mistake and corrected the same day.
+- Deploys: the Vercel GitHub integration builds pushes to `main`. Commit `ace2491` got a `Vercel` commit status on 2026-12-20; older commits have none, so the integration is recent. The repo has no `vercel.json` (Vercel defaults for Create React App).
 
 ## Real Workbook Facts (`Weekly_supply-ALE.xlsx`, file dated 2026-12-15)
 - Sheets: `2026`, `Pro`, `T-NVC`, `Shipment`, `SO`, `pivot_SO&FG+WIP`, `YR`. The merge uses `Pro` (left) and `SO` (right).

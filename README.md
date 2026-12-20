@@ -2,7 +2,7 @@
 
 Browser-based Excel reporting tool for one workbook and two selected sheets. It supports sheet and field mapping, merging, previewing, and exporting a report.
 
-Live app: https://novocurereport.vercel.app/
+Live app: https://novocureport.vercel.app/
 
 ## Run locally
 
